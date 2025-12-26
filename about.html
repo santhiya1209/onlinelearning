@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="about-section">
+    <div class="background-animation"></div>
+    <div class="content-wrapper">
+        <h2>About Us</h2>
+        <p>
+            Welcome to <strong>Online Learning System</strong>! Our platform offers structured courses to help students and professionals learn new skills online.
+        </p>
+
+        <ul class="features-list">
+            <li>High-quality video lectures</li>
+            <li>Secure payments through Razorpay</li>
+            <li>Progress tracking and student dashboard</li>
+            <li>Course feedback and ratings</li>
+        </ul>
+    </div>
+</section>
+
+<style>
+.about-section {
+    position: relative;
+    text-align: center;
+    padding: 60px 20px;
+    color: #fff;
+    overflow: hidden;
+}
+
+.background-animation {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(-45deg, #d7bde2, #c39bd3, #a569bd, #8e44ad);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    z-index: 0;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.content-wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    backdrop-filter: blur(8px);
+}
+
+.about-section h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+    position: relative;
+    display: inline-block;
+}
+
+.about-section h2::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: #d7bde2; /* light purple underline */
+    margin: 10px auto 0;
+    border-radius: 2px;
+    animation: slide-in 1s ease forwards;
+}
+
+@keyframes slide-in {
+    from { width: 0; }
+    to { width: 60px; }
+}
+
+.about-section p {
+    font-size: 18px;
+    margin-bottom: 30px;
+    line-height: 1.6;
+    color: #f5f5ff;
+}
+
+.features-list {
+    list-style: none;
+    padding: 0;
+}
+
+.features-list li {
+    font-size: 18px;
+    margin-bottom: 12px;
+    position: relative;
+    padding-left: 25px;
+    transition: transform 0.3s;
+}
+
+.features-list li::before {
+    content: "✔";
+    position: absolute;
+    left: 0;
+    color: #d7bde2; /* light purple checkmark */
+    font-weight: bold;
+}
+
+.features-list li:hover {
+    transform: translateX(5px);
+}
+
+/* Floating particles animation */
+.about-section::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(215,189,226,0.05) 1px, transparent 1px);
+    background-size: 20px 20px;
+    animation: moveParticles 20s linear infinite;
+    z-index: 0;
+    pointer-events: none;
+}
+
+@keyframes moveParticles {
+    0% { background-position: 0 0; }
+    100% { background-position: 1000px 1000px; }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .content-wrapper { padding: 25px; }
+    .about-section h2 { font-size: 28px; }
+    .features-list li { font-size: 16px; }
+}
+</style>
+{% endblock %}

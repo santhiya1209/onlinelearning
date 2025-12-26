@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="courses-section">
+    <h2>Available Courses</h2>
+    <div class="courses-container">
+        {% for course in courses %}
+        <div class="course-card">
+            <h3>{{ course.title }}</h3>
+            <p>{{ course.description }}</p>
+            <p class="price">Price: ₹{{ course.price }}</p>
+
+            {% if user.is_authenticated %}
+            <div class="course-buttons">
+                <a href="{% url 'course_detail' course.id %}">
+                    <button class="view-btn">View / Enroll</button>
+                </a>
+                <a href="{% url 'purchase_course' course.id %}">
+                    <button class="buy-btn">Buy Course</button>
+                </a>
+            </div>
+            {% else %}
+            <a href="{% url 'login' %}"><button class="login-btn">Login to Enroll</button></a>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<style>
+.courses-section {
+    padding: 50px 20px;
+    background: linear-gradient(135deg, #8e44ad, #a569bd); /* purple gradient */
+    min-height: 80vh;
+    color: #fff; /* white text for contrast */
+    text-align: center;
+}
+
+.courses-section h2 {
+    font-size: 36px;
+    margin-bottom: 40px;
+    position: relative;
+    color: #fff;
+}
+
+.courses-section h2::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: #f1c40f; /* gold underline for accent */
+    margin: 10px auto 0;
+    border-radius: 2px;
+    animation: underline-slide 1s ease forwards;
+}
+
+@keyframes underline-slide {
+    from { width: 0; }
+    to { width: 60px; }
+}
+
+.courses-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.course-card {
+    background: rgba(255, 255, 255, 0.1); /* translucent for contrast */
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    color: #fff;
+}
+
+.course-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+}
+
+.course-card h3 {
+    font-size: 24px;
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+.course-card p {
+    font-size: 16px;
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+.course-card .price {
+    font-weight: bold;
+    color: #f1c40f; /* gold price */
+    margin-bottom: 20px;
+}
+
+.course-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+}
+
+.view-btn {
+    background-color: #a569bd; /* lighter purple */
+    color: #fff;
+}
+
+.buy-btn {
+    background-color: #8e44ad; /* darker purple */
+    color: #fff;
+}
+
+.login-btn {
+    background-color: #9b59b6; /* medium purple */
+    color: #fff;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+}
+
+@media (max-width: 768px) {
+    .courses-section h2 { font-size: 28px; }
+    .course-card h3 { font-size: 20px; }
+    button { font-size: 14px; padding: 8px 14px; }
+}
+</style>
+{% endblock %}

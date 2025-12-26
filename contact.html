@@ -1,0 +1,171 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="contact-section">
+    <div class="container">
+        <h2>Contact Us</h2>
+        <p>If you have any questions or need support, please fill out the form below:</p>
+
+        <form id="contact-form" onsubmit="showPopup(event)">
+            <div class="form-group">
+                <input type="text" name="name" required>
+                <label>Name</label>
+            </div>
+            <div class="form-group">
+                <input type="email" name="email" required>
+                <label>Email</label>
+            </div>
+            <div class="form-group">
+                <textarea name="message" rows="5" required></textarea>
+                <label>Message</label>
+            </div>
+            <button type="submit">Submit</button>
+        </form>
+
+        <div class="contact-info">
+            <p><strong>Email:</strong> support@onlinelearning.com</p>
+            <p><strong>Phone:</strong> +91 98765 43210</p>
+            <p><strong>Address:</strong> Chennai, Tamil Nadu, India</p>
+
+            <h3>Support Hours</h3>
+            <p>Monday – Friday: 9:00 AM to 6:00 PM</p>
+        </div>
+    </div>
+</section>
+
+<script>
+function showPopup(event) {
+    event.preventDefault(); // Prevent form submission
+    alert("Thank you! Your message has been submitted successfully.");
+    document.getElementById('contact-form').reset();
+}
+</script>
+
+<style>
+.contact-section {
+    padding: 60px 20px;
+    background: linear-gradient(135deg, #e6d6f0, #d7bde2);
+    min-height: 80vh;
+    color: #000; /* black text */
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.7); /* light translucent for contrast */
+    padding: 40px;
+    border-radius: 15px;
+    max-width: 600px;
+    width: 100%;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    color: #000; /* black text */
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 32px;
+    position: relative;
+    color: #000; /* black text */
+}
+
+h2::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 3px;
+    background: #a569bd; /* darker purple underline */
+    margin: 10px auto 0;
+    border-radius: 2px;
+    animation: slide-in 1s ease forwards;
+}
+
+@keyframes slide-in {
+    from { width: 0; }
+    to { width: 50px; }
+}
+
+form {
+    margin-top: 30px;
+}
+
+.form-group {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 12px 12px 0;
+    border: none;
+    border-bottom: 2px solid #000; /* black underline */
+    background: transparent;
+    color: #000; /* black text */
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.form-group label {
+    position: absolute;
+    top: 12px;
+    left: 0;
+    color: #000; /* black text */
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus + label,
+.form-group input:valid + label,
+.form-group textarea:focus + label,
+.form-group textarea:valid + label {
+    top: -10px;
+    font-size: 14px;
+    color: #a569bd; /* purple highlight on focus */
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #a569bd; /* purple underline on focus */
+}
+
+button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background: #a569bd; /* purple button */
+    color: #fff; /* white text on button */
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+}
+
+.contact-info {
+    margin-top: 30px;
+    text-align: center;
+    color: #000; /* black text */
+}
+
+.contact-info p, .contact-info h3 {
+    margin: 8px 0;
+    font-size: 16px;
+    color: #000; /* black text */
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container { padding: 25px; }
+    h2 { font-size: 28px; }
+}
+</style>
+{% endblock %}

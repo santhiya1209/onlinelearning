@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<section class="success-section">
+    <div class="success-container">
+        {% if payment %}
+            <h2>Payment Successful!</h2>
+            <p>Thank you, <strong>{{ payment.student.username }}</strong>. Your payment of <strong>₹{{ payment.course.price }}</strong> for <strong>{{ payment.course.title }}</strong> has been received.</p>
+            <p>Payment ID: <span>{{ payment.razorpay_payment_id }}</span></p>
+        {% else %}
+            <h2>Enrollment Successful!</h2>
+            <p>{{ message }}</p>
+        {% endif %}
+        <a href="{% url 'home' %}"><button class="home-btn">Go to Home</button></a>
+    </div>
+</section>
+
+<style>
+/* Section & Container */
+.success-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    padding: 20px;
+    animation: bgMove 12s linear infinite;
+    color: #fff;
+}
+
+@keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.success-container {
+    background: rgba(255,255,255,0.05);
+    padding: 40px 30px;
+    border-radius: 15px;
+    text-align: center;
+    max-width: 600px;
+    width: 100%;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+    animation: fadeIn 1s ease forwards;
+}
+
+/* Fade-in Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Heading */
+.success-container h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+    color: #f1c40f;
+    position: relative;
+}
+
+.success-container h2::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 3px;
+    background: #f1c40f;
+    margin: 10px auto 0;
+    border-radius: 2px;
+    animation: underlineSlide 1s ease forwards;
+}
+
+@keyframes underlineSlide {
+    from { width: 0; }
+    to { width: 80px; }
+}
+
+/* Paragraphs */
+.success-container p {
+    font-size: 18px;
+    margin: 10px 0;
+}
+
+/* Button */
+.home-btn {
+    margin-top: 25px;
+    padding: 12px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    background-color: #2ecc71;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.home-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .success-container {
+        padding: 30px 20px;
+    }
+    .success-container h2 {
+        font-size: 26px;
+    }
+    .success-container p {
+        font-size: 16px;
+    }
+    .home-btn {
+        font-size: 14px;
+        padding: 10px 20px;
+    }
+}
+</style>
+
+{% endblock %}

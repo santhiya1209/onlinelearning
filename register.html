@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="register-container">
+    <h2>Register</h2>
+    <form method="post" class="register-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Register</button>
+    </form>
+</div>
+
+<style>
+/* Container */
+.register-container {
+    max-width: 450px;
+    margin: 40px auto;
+    background: linear-gradient(145deg, #f0e5ff, #e6ccff);
+    padding: 35px 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    text-align: center;
+    animation: fadeIn 1s ease-in-out;
+}
+
+/* Header */
+.register-container h2 {
+    margin-bottom: 25px;
+    color: #6a1b9a;
+    font-weight: 700;
+    letter-spacing: 1px;
+    animation: slideIn 1s ease-in-out;
+}
+
+/* Form Fields */
+.register-form input, .register-form select, .register-form textarea {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border: 2px solid #d1b3ff;
+    border-radius: 8px;
+    outline: none;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    background: #ffffff;
+}
+
+.register-form input:focus, 
+.register-form select:focus, 
+.register-form textarea:focus {
+    border-color: #7e57c2;
+    box-shadow: 0 0 10px rgba(126,87,194,0.3);
+    transform: scale(1.02);
+}
+
+/* Button */
+.register-form button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(45deg, #b399ff, #d1b3ff);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    box-shadow: 0 4px 15px rgba(179,153,255,0.4);
+    position: relative;
+    overflow: hidden;
+}
+
+.register-form button::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: rgba(255,255,255,0.2);
+    transform: rotate(45deg);
+    transition: all 0.5s ease;
+}
+
+.register-form button:hover::before {
+    top: -30%;
+    left: -30%;
+}
+
+.register-form button:hover {
+    box-shadow: 0 6px 20px rgba(179,153,255,0.6);
+    transform: translateY(-3px);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+    0% { opacity: 0; transform: translateX(-50px); }
+    100% { opacity: 1; transform: translateX(0); }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .register-container {
+        padding: 25px 20px;
+    }
+    .register-form input, .register-form select, .register-form textarea {
+        font-size: 14px;
+        padding: 10px 12px;
+    }
+}
+</style>
+{% endblock %}

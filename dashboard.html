@@ -1,0 +1,141 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="my-courses-section">
+    <div class="container">
+        <h2>My Courses</h2>
+
+        {% if enrollments %}
+        <ul class="course-list">
+            {% for enrollment in enrollments %}
+            <li class="course-item">
+                <span>{{ enrollment.course.title }}</span>
+                <a href="{% url 'course_detail' enrollment.course.id %}" class="view-btn">View</a>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="no-courses">You have not enrolled in any courses yet.</p>
+        {% endif %}
+    </div>
+</section>
+
+<style>
+.my-courses-section {
+    padding: 50px 20px;
+    background: linear-gradient(135deg, #e6ccff, #d1b3ff);
+    min-height: 80vh;
+    color: #000;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.container {
+    width: 100%;
+    max-width: 700px;
+    background: rgba(255, 255, 255, 0.85);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+h2 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 30px;
+    position: relative;
+    color: #6a1b9a;
+}
+
+h2::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: #9c27b0;
+    margin: 10px auto 0;
+    border-radius: 2px;
+    animation: slide-in 1s ease forwards;
+}
+
+@keyframes slide-in {
+    from { width: 0; }
+    to { width: 60px; }
+}
+
+.course-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.course-item {
+    background: rgba(156, 39, 176, 0.1);
+    padding: 15px 20px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 18px;
+    transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+    position: relative;
+    color: #000;
+}
+
+.course-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 4px;
+    background: #9c27b0;
+    border-radius: 2px;
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.3s ease;
+}
+
+.course-item:hover::before {
+    transform: scaleY(1);
+}
+
+.course-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    background: rgba(156, 39, 176, 0.15);
+}
+
+.view-btn {
+    background-color: #9c27b0;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+}
+
+.view-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(156, 39, 176, 0.4);
+    background-color: #6a1b9a;
+}
+
+.no-courses {
+    text-align: center;
+    font-size: 18px;
+    padding: 20px 0;
+    color: #6a1b9a;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    h2 { font-size: 28px; }
+    .course-item { font-size: 16px; padding: 12px 16px; }
+    .view-btn { font-size: 14px; padding: 6px 12px; }
+}
+</style>
+{% endblock %}

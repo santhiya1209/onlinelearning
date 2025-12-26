@@ -1,0 +1,163 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="course-detail-section">
+    <div class="course-container">
+        <h2>{{ course.title }}</h2>
+        <p class="description">{{ course.description }}</p>
+        <p class="price">Price: ₹{{ course.price }}</p>
+
+        {% if enrolled %}
+            <p class="enrolled-msg">You are already enrolled in this course.</p>
+        {% else %}
+            <a href="{% url 'purchase_course' course.id %}">
+                <button class="buy-btn">Buy / Enroll Now</button>
+            </a>
+        {% endif %}
+
+        <h3>Feedback</h3>
+        <form method="post" class="feedback-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" name="feedback" class="submit-btn">Submit Feedback</button>
+        </form>
+    </div>
+</section>
+
+<style>
+.course-detail-section {
+    padding: 50px 20px;
+    background: linear-gradient(135deg, #8e44ad, #a569bd); /* purple gradient */
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    color: #000; /* black text for readability */
+}
+
+.course-container {
+    background: rgba(255, 255, 255, 0.7); /* translucent white for contrast */
+    padding: 35px 25px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 700px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    animation: fadeIn 1s ease forwards;
+    color: #000; /* black text inside container */
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+    text-align: center;
+    position: relative;
+    color: #4a148c; /* dark purple title */
+}
+
+h2::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: #6c3483; /* purple underline */
+    margin: 10px auto 0;
+    border-radius: 2px;
+    animation: underlineSlide 1s ease forwards;
+}
+
+@keyframes underlineSlide {
+    from { width: 0; }
+    to { width: 60px; }
+}
+
+.description {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: #000;
+}
+
+.price {
+    font-size: 20px;
+    font-weight: bold;
+    color: #7d3c98; /* purple accent for price */
+    margin-bottom: 25px;
+}
+
+.enrolled-msg {
+    font-size: 18px;
+    color: #28a745;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.buy-btn {
+    background-color: #9b59b6; /* purple button */
+    color: #fff;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    display: block;
+    margin: 0 auto 30px auto;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.buy-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(155,89,182,0.6);
+}
+
+.feedback-form {
+    background: rgba(255, 255, 255, 0.3); /* light purple transparent */
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.feedback-form input, 
+.feedback-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #9b59b6; /* purple border */
+    outline: none;
+    font-size: 16px;
+    color: #000;
+    background: #fff;
+}
+
+.submit-btn {
+    background-color: #8e44ad; /* dark purple button */
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(142,68,173,0.6);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    h2 { font-size: 28px; }
+    .description { font-size: 16px; }
+    .price { font-size: 18px; }
+    .buy-btn, .submit-btn { font-size: 14px; padding: 10px 18px; }
+    .course-container { padding: 25px 15px; }
+}
+</style>
+{% endblock %}

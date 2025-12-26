@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<section class="payment-section">
+    <div class="payment-container">
+        <h2>Pay for {{ course.title }}</h2>
+        <p>Amount: ₹{{ course.price }}</p>
+        <p>Redirecting to secure payment gateway...</p>
+
+        <form id="payment-form" method="POST" action="{% url 'payment_success' %}">
+            {% csrf_token %}
+        </form>
+    </div>
+</section>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+var options = {
+    "key": "{{ RAZORPAY_KEY_ID }}",
+    "amount": "{{ course.price|floatformat:0 }}00",  // amount in paise
+    "currency": "INR",
+    "name": "Online Learning",
+    "description": "Course Purchase",
+    "order_id": "{{ razorpay_order.id }}",
+    "handler": function (response){
+        var form = document.getElementById('payment-form');
+
+        var inputPayment = document.createElement('input');
+        inputPayment.type='hidden';
+        inputPayment.name='razorpay_payment_id';
+        inputPayment.value=response.razorpay_payment_id;
+        form.appendChild(inputPayment);
+
+        var inputOrder = document.createElement('input');
+        inputOrder.type='hidden';
+        inputOrder.name='razorpay_order_id';
+        inputOrder.value=response.razorpay_order_id;
+        form.appendChild(inputOrder);
+
+        form.submit();
+    },
+    "prefill": {
+        "name": "{{ request.user.username }}",
+        "email": "{{ request.user.email }}"
+    },
+    "theme": {"color": "#28a745"}
+};
+
+var rzp1 = new Razorpay(options);
+window.onload = function(){ rzp1.open(); }
+</script>
+
+<style>
+/* Full-screen background animation */
+.payment-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+    background: linear-gradient(45deg, #6a11cb, #2575fc, #28a745, #f1c40f);
+    background-size: 400% 400%;
+    animation: gradientMove 15s ease infinite;
+    padding: 20px;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Payment container styling */
+.payment-container {
+    background: rgba(0,0,0,0.7);
+    padding: 40px 30px;
+    border-radius: 15px;
+    text-align: center;
+    max-width: 500px;
+    width: 100%;
+    color: #fff;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+    animation: fadeIn 1s ease forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Heading styling with animated underline */
+.payment-container h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+    position: relative;
+    color: #f1c40f;
+}
+
+.payment-container h2::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: #f1c40f;
+    margin: 10px auto 0;
+    border-radius: 2px;
+    animation: underlineSlide 1s ease forwards;
+}
+
+@keyframes underlineSlide {
+    from { width: 0; }
+    to { width: 60px; }
+}
+
+/* Paragraph */
+.payment-container p {
+    font-size: 16px;
+    margin: 10px 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+    .payment-container {
+        padding: 30px 20px;
+    }
+    .payment-container h2 {
+        font-size: 22px;
+    }
+    .payment-container p {
+        font-size: 14px;
+    }
+}
+</style>
+
+{% endblock %}

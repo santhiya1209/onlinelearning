@@ -1,0 +1,139 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<section class="login-section">
+    <div class="login-container">
+        <h2>Login</h2>
+        <form method="post" class="login-form">
+            {% csrf_token %}
+            <label>Username:</label>
+            <input type="text" name="username" placeholder="Enter your username" required>
+
+            <label>Password:</label>
+            <input type="password" name="password" placeholder="Enter your password" required>
+
+            <button type="submit">Login</button>
+        </form>
+    </div>
+</section>
+
+<style>
+/* Section & Container */
+.login-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+    background: linear-gradient(135deg, #b399ff, #d1b3ff);
+    padding: 20px;
+    animation: bgMove 15s linear infinite;
+    background-size: 400% 400%;
+}
+
+@keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.login-container {
+    background: rgba(255, 255, 255, 0.85);
+    padding: 40px 30px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    text-align: center;
+    animation: fadeIn 1s ease forwards;
+    color: #000;
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Heading */
+.login-container h2 {
+    color: #6a1b9a;
+    margin-bottom: 25px;
+    font-size: 28px;
+    position: relative;
+}
+
+.login-container h2::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: #9c27b0;
+    margin: 10px auto 0;
+    border-radius: 2px;
+    animation: underlineSlide 1s ease forwards;
+}
+
+@keyframes underlineSlide {
+    from { width: 0; }
+    to { width: 60px; }
+}
+
+/* Form Inputs */
+.login-form label {
+    display: block;
+    color: #000;
+    font-weight: 500;
+    margin-bottom: 5px;
+    margin-top: 15px;
+}
+
+.login-form input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 2px solid #9c27b0;
+    outline: none;
+    font-size: 16px;
+    margin-bottom: 10px;
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    background: #fff;
+    color: #000;
+}
+
+.login-form input:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(156, 39, 176, 0.4);
+    border-color: #6a1b9a;
+}
+
+/* Button */
+.login-form button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    background: linear-gradient(45deg, #9c27b0, #b399ff);
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #000;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.login-form button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(156, 39, 176, 0.5);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .login-container {
+        padding: 30px 20px;
+    }
+    .login-container h2 { font-size: 24px; }
+    .login-form button { font-size: 16px; }
+}
+</style>
+
+{% endblock %}
